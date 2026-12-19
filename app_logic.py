@@ -192,7 +192,10 @@ def set_limit() -> None:
             raise IndexError()
         category = categories[idx - 1]
         amount = float(input(f"Введите лимит для '{category}' (0 - снять лимит): "))
-        if amount <= 0:
+        if amount < 0:
+            print("Ошибка: Лимит не может быть отрицательным!")
+            return
+        elif amount == 0:
             if category in limits:
                 del limits[category]
                 print(f"Лимит для '{category}' снят.")
