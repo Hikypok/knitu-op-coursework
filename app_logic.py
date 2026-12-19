@@ -249,8 +249,22 @@ def edit_categories() -> None:
                 else:
                     old_name = categories[idx - 1]
                     categories[idx - 1] = new_name
+                    # Обновляем категорию в сохранённых расходах
+                    expenses = _load_expenses()
+                    for expense in expenses:
+                        if expense.get("category") == old_name:
+                            expense["category"] = new_name
+                    # Переносим лимит на новое название категории
+                    limits = _load_limits()
+                    if old_name in limits:
+                        limits[new_name] = limits.pop(old_name)
+                    # Сохраняем все изменения
                     _save_categories(categories)
+                    _save_expenses(expenses)
+                    _save_limits(limits)
+
                     print(f"Категория '{old_name}' изменена на '{new_name}'.")
+                    print("Связанные расходы и лимиты также обновлены.")
             else:
                 print("Неверный выбор. Попробуйте снова.")
         except ValueError:
