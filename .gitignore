@@ -20,3 +20,4 @@ Thumbs.db
 data.json
 categories.json
 limits.json
+.pytest_cache/
