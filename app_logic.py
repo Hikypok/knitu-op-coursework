@@ -78,9 +78,6 @@ def add_expense() -> None:
     print("-" * 70)
     print("ДОБАВЛЕНИЕ РАСХОДА")
     print("-" * 70)
-    for i, c in enumerate(categories, start=1):
-        print(f"{i}. {c}")
-    print("-" * 70)
     amount = cat = comment = None
     while True:
         try:
@@ -92,6 +89,10 @@ def add_expense() -> None:
                 elif val <= 0:
                     raise ValueError("Сумма должна быть положительной!")
                 amount = val
+            print("\nКАТЕГОРИИ:")
+            for i, c in enumerate(categories, start=1):
+                print(f"{i}. {c}")
+            print("-" * 70)
             if cat is None:
                 idx = int(input(f"Номер категории (1-{len(categories)}): "))
                 if idx == 0:
